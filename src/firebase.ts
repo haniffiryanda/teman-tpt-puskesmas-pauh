@@ -9,7 +9,7 @@ import {
 import firebaseConfig from '../firebase-applet-config.json';
 
 export const FASKES_CODE = 'P137107';
-export const BOOTSTRAP_SUPER_ADMIN_EMAIL = 'tpt.puskesmaspauh@gmail.com';
+export const BOOTSTRAP_SUPER_ADMIN_EMAIL = 'haniffiryanda2@gmail.com';
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
