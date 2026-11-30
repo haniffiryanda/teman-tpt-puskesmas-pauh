@@ -7,11 +7,11 @@ export default defineConfig(() => {
   return {
   base: '/teman-tpt-puskesmas-pauh/',
   plugins: [react(), tailwindcss()],
-    resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, '.'),
-      },
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, '.'),
     },
+  },
     server: {
       port: 3000,
       host: '0.0.0.0',
