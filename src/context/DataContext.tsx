@@ -304,6 +304,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [mustChangePassword, setMustChangePassword] = useState<boolean>(false);
 
   const [currentUser, setCurrentUser] = useState<UserAccount>(DEFAULT_EMPTY_USER);
+  const currentUserRef = useRef<UserAccount>(DEFAULT_EMPTY_USER);
   const [users, setUsers] = useState<UserAccount[]>([]);
 
   const [patients, setPatients] = useState<IndexPatient[]>([]);
@@ -322,6 +323,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [searchQuery, setSearchQuery] = useState('');
 
   const unsubscribersRef = useRef<(() => void)[]>([]);
+  currentUserRef.current = currentUser;
   const seededCheckRef = useRef<boolean>(false);
   const inactivityTimerRef = useRef<number | null>(null);
 
@@ -337,7 +339,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const writeAuditLog = useCallback(async (action: string, details: string, actor?: UserAccount) => {
-    const activeActor = actor || currentUser;
+    const activeActor = actor || currentUserRef.current;
     if (!auth.currentUser || !activeActor.id) return;
     const logId = `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     const payload = sanitizeFirestorePayload({
@@ -356,7 +358,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, `activityLogs/${logId}`);
     }
-  }, [currentUser]);
+  }, []);
 
   const seedDummyDataToFirestore = useCallback(async (uid: string, userName: string, userRoleLabel: string) => {
     setIsSeedingData(true);
